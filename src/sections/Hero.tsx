@@ -9,8 +9,9 @@ export function Hero() {
 	const github = profile.links.find((l) => l.label === "GitHub");
 	return (
 		<section className="relative overflow-hidden border-b border-line">
-			<PathsCanvas className="pointer-events-none absolute inset-0 h-full w-full [mask-image:linear-gradient(to_right,transparent,black_45%)] opacity-25 sm:opacity-70 sm:dark:opacity-80" />
-			<Container className="relative py-24 sm:py-32">
+			{/* The paths fill the top band; the text sits below it, clear of them. */}
+			<PathsCanvas className="pointer-events-none absolute inset-x-0 top-0 h-64 w-full [mask-image:linear-gradient(to_right,transparent,black_20%),linear-gradient(to_bottom,black_75%,transparent)] [mask-composite:intersect] sm:h-80" />
+			<Container className="relative pt-60 pb-20 sm:pt-80 sm:pb-24">
 				<p className="font-mono text-xs tracking-wider text-accent uppercase">
 					{profile.headline}
 				</p>
