@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { App } from "./App";
 
@@ -53,6 +53,17 @@ describe("App", () => {
 			screen.getByRole("heading", { level: 1, name: "quant-modeling" }),
 		).toBeInTheDocument();
 		expect(screen.getByRole("table")).toBeInTheDocument();
+	});
+
+	it("opens the mobile menu and closes it once a section is chosen", () => {
+		Element.prototype.scrollIntoView = () => {};
+		renderAt("/");
+		fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+		const menu = screen.getByRole("navigation", { name: "Mobile" });
+		fireEvent.click(within(menu).getByRole("link", { name: "Contact" }));
+		expect(
+			screen.queryByRole("navigation", { name: "Mobile" }),
+		).not.toBeInTheDocument();
 	});
 
 	it("points lost visitors to the pricing app", () => {

@@ -22,7 +22,7 @@ export function ThemeToggle() {
 			type="button"
 			onClick={toggle}
 			aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-			className="rounded-md p-2 text-ink-secondary transition-colors hover:bg-surface hover:text-ink"
+			className="rounded-md p-3 text-ink-secondary transition-colors hover:bg-surface hover:text-ink sm:p-2"
 		>
 			{dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
 		</button>

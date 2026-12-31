@@ -12,7 +12,10 @@ export function QuantModelingPage() {
 		<article>
 			<header className="border-b border-line">
 				<Container className="py-16 sm:py-24">
-					<Link to="/#projects" className="text-sm text-ink-muted">
+					<Link
+						to="/#projects"
+						className="-my-2 inline-block py-2 text-sm text-ink-muted"
+					>
 						← All projects
 					</Link>
 					<p className="mt-8 font-mono text-xs tracking-wider text-accent uppercase">
@@ -94,35 +97,39 @@ export function QuantModelingPage() {
 				</p>
 				<div className="mt-6 overflow-x-auto rounded-lg border border-line">
 					<table className="w-full text-left text-sm">
-						<thead className="bg-surface font-mono text-xs text-ink-muted">
+						<thead className="bg-surface font-mono text-xs whitespace-nowrap text-ink-muted">
 							<tr>
-								<th className="px-4 py-3 font-normal">Product</th>
-								<th className="px-4 py-3 text-right font-normal">CPU ×1</th>
-								<th className="hidden px-4 py-3 text-right font-normal sm:table-cell">
+								<th className="px-3 py-3 font-normal sm:px-4">Product</th>
+								<th className="px-3 py-3 text-right font-normal sm:px-4">
+									CPU ×1
+								</th>
+								<th className="hidden px-3 py-3 text-right font-normal sm:table-cell sm:px-4">
 									CPU ×8
 								</th>
-								<th className="hidden px-4 py-3 text-right font-normal sm:table-cell">
+								<th className="hidden px-3 py-3 text-right font-normal sm:table-cell sm:px-4">
 									1 V100
 								</th>
-								<th className="px-4 py-3 text-right font-normal">2 V100</th>
+								<th className="px-3 py-3 text-right font-normal sm:px-4">
+									2 V100
+								</th>
 							</tr>
 						</thead>
 						<tbody className="divide-y divide-line font-mono text-xs whitespace-nowrap">
 							{gpuBench.map((r) => (
 								<tr key={r.product}>
-									<td className="px-4 py-3 font-sans text-sm text-ink">
+									<td className="px-3 py-3 font-sans text-sm whitespace-normal text-ink sm:px-4">
 										{r.product}
 									</td>
-									<td className="px-4 py-3 text-right text-ink-muted">
+									<td className="px-3 py-3 text-right text-ink-muted sm:px-4">
 										{r.cpu1}
 									</td>
-									<td className="hidden px-4 py-3 text-right text-ink-muted sm:table-cell">
+									<td className="hidden px-3 py-3 text-right text-ink-muted sm:table-cell sm:px-4">
 										{r.cpu8}
 									</td>
-									<td className="hidden px-4 py-3 text-right text-ink-secondary sm:table-cell">
+									<td className="hidden px-3 py-3 text-right text-ink-secondary sm:table-cell sm:px-4">
 										{r.gpu1}
 									</td>
-									<td className="px-4 py-3 text-right font-medium text-accent">
+									<td className="px-3 py-3 text-right font-medium text-accent sm:px-4">
 										{r.gpu2}
 									</td>
 								</tr>
@@ -141,7 +148,7 @@ export function QuantModelingPage() {
 						href={QUANT_APP_URL}
 						target="_blank"
 						rel="noreferrer"
-						className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"
+						className="mt-3 -mb-2 inline-flex items-center gap-2 py-2 text-sm font-medium text-accent hover:underline"
 					>
 						quant.tramonihadrien.com
 						<ArrowUpRight className="size-4" />
