@@ -125,7 +125,7 @@ export const education: Education[] = [
 	{
 		degree: "Classes Préparatoires (CPGE), Mathematics and Physics",
 		school: "Lycée Jean Dautet, La Rochelle",
-		period: "2016 — 2020",
+		period: "2016 — 2019",
 		detail: "Intensive undergraduate programme.",
 	},
 ];
@@ -151,6 +151,12 @@ export const skills: SkillGroup[] = [
 	},
 	{
 		name: "ML & data",
-		items: ["Local LLM serving", "Airflow", "Postgres", "OpenTelemetry"],
+		items: [
+			"RAG (pgvector, reranking)",
+			"Local LLM serving",
+			"Airflow",
+			"Postgres",
+			"OpenTelemetry",
+		],
 	},
 ];

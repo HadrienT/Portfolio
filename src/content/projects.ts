@@ -17,6 +17,8 @@ export interface Project {
 	metrics: Metric[];
 	links: { label: string; href: string }[];
 	featured?: boolean;
+	/** Card spanning both columns, without the flagship label. */
+	wide?: boolean;
 }
 
 export const QUANT_APP_URL = "https://quant.tramonihadrien.com";
@@ -27,24 +29,85 @@ export const projects: Project[] = [
 		name: "quant-modeling",
 		tagline: "A derivatives pricing library, from the C++ core to a web app.",
 		description:
-			"C++20 core split into instruments, models, engines and pricers; " +
-			"adjoint Greeks; Monte Carlo on two V100s, bit-identical across GPU " +
-			"counts and within 1e-12 of the CPU; " +
-			"an xVA capstone. Carried through pybind11 and FastAPI to a React app.",
+			"C++20 core split into instruments, models, engines and pricers. " +
+			"Payoff scripts are compiled at run time for two V100s, with their " +
+			"adjoint Greeks generated from the same code; results are " +
+			"bit-identical across GPU counts and within 1e-12 of the CPU. An xVA " +
+			"layer sits on top. Carried through pybind11 and FastAPI to a React " +
+			"app, where an assistant (Claude Haiku) drafts payoff scripts and the " +
+			"real parser checks them.",
 		tags: ["C++20", "CUDA", "AAD", "pybind11", "FastAPI", "React"],
 		metrics: [
-			{ value: "~43k", label: "lines of C++" },
+			{ value: "77k+", label: "lines of C++" },
 			{ value: "×800", label: "two V100s vs one CPU core" },
 			{ value: "1e-12", label: "GPU / CPU agreement" },
 		],
 		links: [
 			{ label: "Live app", href: QUANT_APP_URL },
+			{ label: "Scripting assistant", href: `${QUANT_APP_URL}/scripting` },
 			{
 				label: "Source",
 				href: "https://github.com/HadrienT/quant-modeling",
 			},
 		],
 		featured: true,
+	},
+	{
+		name: "quant-backtest",
+		tagline: "A backtesting engine that asks whether a result is just luck.",
+		description:
+			"C++20 engine on point-in-time data, with a book kept in shares and " +
+			"cash and explicit trading costs. Performance metrics come with a " +
+			"confidence interval, and strategies face overfitting tests: deflated " +
+			"Sharpe ratio, purged cross-validation, corrections for the number of " +
+			"trials. It also backtests option hedges, in simulated markets, and " +
+			"VaR models.",
+		tags: ["C++20", "pybind11", "Statistics", "Overfitting tests"],
+		metrics: [],
+		links: [
+			{
+				label: "Source",
+				href: "https://github.com/HadrienT/quant-backtest",
+			},
+		],
+	},
+	{
+		name: "quant-microstructure",
+		tagline: "A study of the limit order book, in C++20.",
+		description:
+			"Order book and price-time matching engine, order flow simulators " +
+			"(zero-intelligence, Hawkes, queue-reactive), market impact, optimal " +
+			"execution and market making. The engine handles about 9 million " +
+			"commands per second on one thread, on a synthetic flow. The models " +
+			"have only been run on simulated markets so far.",
+		tags: ["C++20", "Matching engine", "Hawkes", "Market making"],
+		metrics: [],
+		links: [
+			{
+				label: "Source",
+				href: "https://github.com/HadrienT/quant-microstructure",
+			},
+		],
+	},
+	{
+		name: "AgenticEnv",
+		tagline: "A self-hosted RAG over quant papers and regulation.",
+		description:
+			"The research base my coding agent searches while we work on " +
+			"quant-modeling. Papers and regulatory texts are split so that each " +
+			"equation keeps its context, then searched by meaning and by keyword " +
+			"(bge-m3 embeddings and full-text on pgvector) and reordered by a " +
+			"reranker. Every passage comes back with its source. The models run " +
+			"locally, and the agent reaches the base over MCP.",
+		tags: ["RAG", "pgvector", "Reranking", "MCP", "llama.cpp"],
+		metrics: [
+			{ value: "525", label: "documents at the last benchmark" },
+			{ value: "88%", label: "right passage in the top 5" },
+			{ value: "143", label: "generated test questions" },
+		],
+		links: [
+			{ label: "Source", href: "https://github.com/HadrienT/AgenticEnv" },
+		],
 	},
 	{
 		name: "text-signals",
@@ -75,41 +138,26 @@ export const projects: Project[] = [
 		],
 	},
 	{
-		name: "quant-platform",
-		tagline: "Observability and audit for the pricing service.",
+		name: "quant-platform + data-ingest",
+		tagline: "The infrastructure behind the pricers: data in, audit trail out.",
 		description:
-			"Kafka, an append-only audit store, and an OpenTelemetry collector " +
-			"feeding Prometheus, Loki, Tempo and Grafana. Every valuation is " +
-			"logged with its inputs and can be replayed exactly.",
-		tags: ["Kafka", "OpenTelemetry", "Grafana", "Postgres"],
+			"data-ingest runs Airflow pipelines that load prices, option chains, " +
+			"rate curves, SEC filings and DTCC derivatives trades into Postgres. " +
+			"quant-platform records every valuation with its inputs through Kafka " +
+			"into an append-only audit store, so it can be replayed, and collects " +
+			"metrics, logs and traces with OpenTelemetry and Grafana.",
+		tags: ["Airflow", "Postgres", "Kafka", "OpenTelemetry", "Grafana"],
 		metrics: [],
 		links: [
 			{
-				label: "Source",
+				label: "quant-platform source",
 				href: "https://github.com/HadrienT/quant-platform",
 			},
+			{
+				label: "data-ingest source",
+				href: "https://github.com/HadrienT/data-ingest",
+			},
 		],
-	},
-	{
-		name: "data-ingest",
-		tagline: "The market-data pipeline behind the pricers.",
-		description:
-			"Airflow DAGs loading prices, option chains, FRED curves, ICE BofA " +
-			"credit spreads, SEC 10-K / 10-Q facts and DTCC swap and swaption " +
-			"trades into Postgres.",
-		tags: ["Airflow", "Postgres", "Python"],
-		metrics: [],
-		links: [],
-	},
-	{
-		name: "Scripting assistant",
-		tagline: "A local LLM that writes payoff scripts — checked by the parser.",
-		description:
-			"Describe a payoff in plain English; a self-hosted model drafts it in " +
-			"quant-modeling's payoff language, and the real parser validates the " +
-			"draft before it reaches the screen.",
-		tags: ["LLM", "llama.cpp", "FastAPI"],
-		metrics: [],
-		links: [{ label: "Try it", href: `${QUANT_APP_URL}/scripting` }],
+		wide: true,
 	},
 ];

@@ -10,7 +10,7 @@ function ProjectCard({ project }: { project: Project }) {
 		<article
 			className={clsx(
 				"flex flex-col rounded-xl border border-line bg-surface p-6 transition-colors hover:border-ink-muted/60",
-				project.featured && "md:col-span-2",
+				(project.featured || project.wide) && "md:col-span-2",
 			)}
 		>
 			<div className="flex items-baseline justify-between gap-4">
