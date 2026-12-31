@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
 import { gbmPaths, meanPath } from "@/lib/random";
 
-/** The simulated model, shown in the hero's legend. */
-export const HERO_MODEL = { count: 64, mu: 0.1, sigma: 0.35 } as const;
-
+const COUNT = 64;
+const MU = 0.1;
+const SIGMA = 0.35;
 const STEPS = 160;
 const SEED = 20260;
 const DRAW_MS = 2600;
@@ -22,13 +22,12 @@ export function PathsCanvas({ className }: { className?: string }) {
 		const ctx = canvas?.getContext("2d");
 		if (!canvas || !ctx) return;
 
-		const { count, mu, sigma } = HERO_MODEL;
-		const paths = gbmPaths(count, STEPS, sigma, SEED, mu);
+		const paths = gbmPaths(COUNT, STEPS, SIGMA, SEED, MU);
 		const mean = meanPath(paths);
-		const expectation = mean.map((_, i) => Math.exp((mu * i) / STEPS));
+		const expectation = mean.map((_, i) => Math.exp((MU * i) / STEPS));
 		const terminal = paths.map((p) => p[STEPS]!).sort((a, b) => a - b);
-		const lo = Math.log(terminal[Math.floor(count * 0.02)]!) * 1.15;
-		const hi = Math.log(terminal[Math.ceil(count * 0.98) - 1]!) * 1.15;
+		const lo = Math.log(terminal[Math.floor(COUNT * 0.02)]!) * 1.15;
+		const hi = Math.log(terminal[Math.ceil(COUNT * 0.98) - 1]!) * 1.15;
 		const reduced = window.matchMedia(
 			"(prefers-reduced-motion: reduce)",
 		).matches;
