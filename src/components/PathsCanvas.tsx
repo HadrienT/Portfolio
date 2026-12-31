@@ -10,9 +10,8 @@ const DRAW_MS = 2600;
 
 /**
  * Monte-Carlo paths of a geometric Brownian motion drawn left to right, with
- * their sample mean and the exact expectation E[S_t] = e^{mu t} — the hero's
- * backdrop. Deterministic (seeded), redrawn on resize and theme change, static
- * under `prefers-reduced-motion`.
+ * their sample mean — the hero's decorative backdrop. Deterministic (seeded),
+ * redrawn on resize and theme change, static under `prefers-reduced-motion`.
  */
 export function PathsCanvas({ className }: { className?: string }) {
 	const ref = useRef<HTMLCanvasElement>(null);
@@ -24,7 +23,6 @@ export function PathsCanvas({ className }: { className?: string }) {
 
 		const paths = gbmPaths(COUNT, STEPS, SIGMA, SEED, MU);
 		const mean = meanPath(paths);
-		const expectation = mean.map((_, i) => Math.exp((MU * i) / STEPS));
 		const terminal = paths.map((p) => p[STEPS]!).sort((a, b) => a - b);
 		const lo = Math.log(terminal[Math.floor(COUNT * 0.02)]!) * 1.15;
 		const hi = Math.log(terminal[Math.ceil(COUNT * 0.98) - 1]!) * 1.15;
@@ -42,7 +40,6 @@ export function PathsCanvas({ className }: { className?: string }) {
 			const style = getComputedStyle(canvas);
 			const accent = style.getPropertyValue("--color-accent").trim();
 			const muted = style.getPropertyValue("--color-ink-muted").trim();
-			const ink = style.getPropertyValue("--color-ink").trim();
 
 			ctx.clearRect(0, 0, width, height);
 			const x = (i: number) => (i / STEPS) * width;
@@ -56,7 +53,6 @@ export function PathsCanvas({ className }: { className?: string }) {
 				color: string,
 				alpha: number,
 				width: number,
-				dash: number[] = [],
 			) => {
 				ctx.beginPath();
 				ctx.moveTo(x(0), y(path[0]!));
@@ -64,7 +60,6 @@ export function PathsCanvas({ className }: { className?: string }) {
 				ctx.strokeStyle = color;
 				ctx.globalAlpha = alpha;
 				ctx.lineWidth = width * dpr;
-				ctx.setLineDash(dash.map((d) => d * dpr));
 				ctx.stroke();
 			};
 
@@ -72,9 +67,7 @@ export function PathsCanvas({ className }: { className?: string }) {
 				if (k % 16 === 0) line(path, accent, 0.55, 1.2);
 				else line(path, muted, 0.2, 1);
 			});
-			line(expectation, ink, 0.75, 1.5, [5, 5]);
 			line(mean, accent, 1, 2.6);
-			ctx.setLineDash([]);
 			ctx.globalAlpha = 1;
 		};
 
