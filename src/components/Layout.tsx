@@ -4,16 +4,17 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 
 export function Layout() {
-	const { pathname, hash } = useLocation();
+	const { pathname, hash, key } = useLocation();
 
-	// Route changes start at the top, unless the URL targets an anchor.
+	// Route changes start at the top, unless the URL targets an anchor. `key`
+	// changes on every navigation, so following the same anchor twice scrolls twice.
 	useEffect(() => {
 		if (hash) {
 			document.getElementById(hash.slice(1))?.scrollIntoView();
 		} else {
 			window.scrollTo(0, 0);
 		}
-	}, [pathname, hash]);
+	}, [pathname, hash, key]);
 
 	return (
 		<div className="flex min-h-dvh flex-col">

@@ -14,7 +14,7 @@ export function Contact() {
 				I am looking for a first quantitative developer role. The fastest way to
 				reach me is by email.
 			</p>
-			<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+			<div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1">
 				<SmartLink
 					href={mailto}
 					className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
@@ -25,7 +25,7 @@ export function Contact() {
 				<SmartLink
 					href={profile.cv}
 					download={profile.cvFilename}
-					className="inline-flex items-center gap-1 text-sm text-ink-secondary hover:text-ink"
+					className="inline-flex items-center gap-1 py-2 text-sm text-ink-secondary hover:text-ink"
 				>
 					Résumé (PDF)
 					<Download className="size-3.5" />
@@ -34,7 +34,7 @@ export function Contact() {
 					<SmartLink
 						key={l.label}
 						href={l.href}
-						className="inline-flex items-center gap-1 text-sm text-ink-secondary hover:text-ink"
+						className="inline-flex items-center gap-1 py-2 text-sm text-ink-secondary hover:text-ink"
 					>
 						{l.label}
 						<ArrowUpRight className="size-3.5" />

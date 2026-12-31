@@ -51,11 +51,11 @@ function ProjectCard({ project }: { project: Project }) {
 			</div>
 
 			{(project.slug || project.links.length > 0) && (
-				<div className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-6 text-sm">
+				<div className="mt-auto -mb-2 flex flex-wrap gap-x-5 pt-4 text-sm">
 					{project.slug && (
 						<SmartLink
 							href={`/projects/${project.slug}`}
-							className="font-medium text-accent hover:underline"
+							className="py-2 font-medium text-accent hover:underline"
 						>
 							Read the case study →
 						</SmartLink>
@@ -64,7 +64,7 @@ function ProjectCard({ project }: { project: Project }) {
 						<SmartLink
 							key={l.href}
 							href={l.href}
-							className="inline-flex items-center gap-1 text-ink-secondary hover:text-ink"
+							className="inline-flex items-center gap-1 py-2 text-ink-secondary hover:text-ink"
 						>
 							{l.label}
 							<ArrowUpRight className="size-3.5" />

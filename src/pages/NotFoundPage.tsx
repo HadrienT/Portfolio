@@ -18,7 +18,7 @@ export function NotFoundPage() {
 				</a>
 				.
 			</p>
-			<Link to="/" className="mt-8 inline-block text-sm text-accent">
+			<Link to="/" className="mt-6 inline-block py-2 text-sm text-accent">
 				← Back home
 			</Link>
 		</Container>
