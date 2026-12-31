@@ -38,8 +38,11 @@ export const projects: Project[] = [
 			"real parser checks them.",
 		tags: ["C++20", "CUDA", "AAD", "pybind11", "FastAPI", "React"],
 		metrics: [
-			{ value: "77k+", label: "lines of C++" },
-			{ value: "×800", label: "two V100s vs one CPU core" },
+			{ value: "~105k", label: "lines of C++, comments excluded" },
+			{
+				value: "×800",
+				label: "two V100s vs one CPU core, on a daily barrier option",
+			},
 			{ value: "1e-12", label: "GPU / CPU agreement" },
 		],
 		links: [

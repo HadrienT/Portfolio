@@ -48,7 +48,7 @@ export const pillars = [
 	},
 	{
 		title: "Tested like a library",
-		body: "About 1,900 GoogleTest cases favouring properties — call-put parity, in + out = vanilla, monotonicity, measured convergence order — plus results from the literature the engines must reproduce, ASan / UBSan builds and CI.",
+		body: "About 3,000 GoogleTest cases favouring properties — call-put parity, in + out = vanilla, monotonicity, measured convergence order — plus results from the literature the engines must reproduce, ASan / UBSan builds and CI.",
 	},
 ];
 
