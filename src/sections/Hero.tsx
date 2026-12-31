@@ -14,7 +14,7 @@ export function Hero() {
 			<Container className="relative pt-60 pb-20 sm:pt-80 sm:pb-24">
 				<p
 					aria-hidden="true"
-					className="absolute top-5 right-4 hidden items-center gap-4 rounded-md bg-canvas/85 px-2.5 py-1.5 font-mono text-[11px] text-ink-secondary backdrop-blur-sm sm:right-6 sm:flex"
+					className="absolute top-3 right-4 flex items-center gap-3 rounded-md bg-canvas/85 px-2.5 py-1.5 font-mono text-[11px] whitespace-nowrap text-ink-secondary backdrop-blur-sm sm:top-5 sm:right-6 sm:gap-4"
 				>
 					<span className="flex items-center gap-1.5">
 						<span className="h-0.5 w-5 rounded bg-accent" />
@@ -22,7 +22,10 @@ export function Hero() {
 					</span>
 					<span className="flex items-center gap-1.5">
 						<span className="w-5 border-t-[1.5px] border-dashed border-ink" />
-						E[Sₜ] = S₀e<sup className="text-[9px] leading-none">μt</sup>
+						{/* One flex item, so that the gap does not split the exponent off. */}
+						<span>
+							E[Sₜ] = S₀e<sup className="text-[9px] leading-none">μt</sup>
+						</span>
 					</span>
 				</p>
 				<p className="font-mono text-xs tracking-wider text-accent uppercase">
